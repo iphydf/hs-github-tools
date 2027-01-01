@@ -922,6 +922,32 @@ hs-toxcore:
           - "build / stack"
           - "checks / check-release"
 
+hs-toxsync:
+  editRepo:
+    <<: *editRepo
+    name: hs-toxsync
+    description: Tox account sync in Haskell
+    homepage: https://toktok.ltd
+    topics: haskell, toxcore, network, p2p
+
+  labels: *labels
+  rulesets: *rulesets
+  branches:
+    "master":
+      <<: *branchProtection
+      required_status_checks:
+        strict: true
+        contexts:
+          # Common
+          - "Milestone Check"
+          - "code-review/reviewable"
+          - "common / buildifier"
+          - "common / restyled"
+          - "release / update_release_draft"
+          # Custom
+          - "build / stack"
+          - "checks / check-release"
+
 #hs-toxxi:
 #  editRepo:
 #    <<: *editRepo
@@ -972,29 +998,6 @@ jvm-toxcore-c:
           - "release / update_release_draft"
           # Custom
           - "docker (jvm)"
-
-nix-cache:
-  editRepo:
-    <<: *editRepo
-    name: nix-cache
-    description: All kinds of packages we use in TokTok projects
-
-  labels: *labels
-  rulesets: *rulesets
-  branches:
-    "master":
-      <<: *branchProtection
-      required_status_checks:
-        strict: true
-        contexts:
-          # Common
-          - "Milestone Check"
-          - "code-review/reviewable"
-          - "common / buildifier"
-          - "common / restyled"
-          - "release / update_release_draft"
-          # Custom
-          - "build (hatter)"
 
 py-toxcore-c:
   editRepo:
